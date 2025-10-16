@@ -1,5 +1,6 @@
 package jobs.midproject.service.impl;
 
+import jobs.midproject.enums.UserStatus;
 import jobs.midproject.model.User;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
@@ -47,6 +48,7 @@ public class AuthServiceImpl implements AuthService {
                 passwordEncoder.encode(request.password()),
                 request.role()
         );
+        user.setStatus(UserStatus.ACTIVE);
 
         userRepository.save(user);
 
@@ -62,6 +64,10 @@ public class AuthServiceImpl implements AuthService {
         if (!passwordEncoder.matches(request.password(), user.getPassword())) {
             log.warn("Failed login attempt for email: {}", request.email());
             throw new BadCredentialsException("Invalid password");
+        }
+        if(user.getStatus() == UserStatus.INACTIVE) {
+            log.warn("Failed login attempt for email: {}", request.email());
+            throw new BadCredentialsException("Your account has banned");
         }
 
         log.info("User '{}' logged in with role: {}", user.getEmail(), user.getRole());
@@ -118,7 +124,7 @@ public class AuthServiceImpl implements AuthService {
         tokenRepository.save(resetToken);
 
         String link = "http://localhost:8000/reset-password?token=" + token;
-        String body = "Для сброса пароля перейдите по ссылке: " + link;
+        String body = "Для сброса пароля перейдите по ссылке: " + link + "\n token: " + token;
 
         sendEmail(email, body);
     }

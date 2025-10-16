@@ -4,6 +4,7 @@ package jobs.midproject.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import jobs.midproject.enums.Role;
+import jobs.midproject.enums.UserStatus;
 import jobs.midproject.model.User;
 import jobs.midproject.service.UserService;
 import jobs.midproject.service.impl.UserServiceImpl;
@@ -34,6 +35,16 @@ public class AdminController {
 
         userService.updateUserRole(email, Role.valueOf(newRole.toUpperCase())); // Конвертируем в enum
         return ResponseEntity.ok("User role updated to " + newRole);
+    }
+
+    @PutMapping("/users/{email}/status")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> updateUserStatus(
+            @PathVariable @Parameter(description = "Email пользователя") String email,
+            @RequestParam @Parameter(description = "Новая статус (например, ACTIVE, INACTIVE)") String status) {
+
+        userService.updateUserStatus(email, UserStatus.valueOf(status.toUpperCase())); // Конвертируем в enum
+        return ResponseEntity.ok("User status updated to " + status);
     }
 
     @Operation(

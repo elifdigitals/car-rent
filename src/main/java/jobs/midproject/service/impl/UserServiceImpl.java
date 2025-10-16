@@ -2,6 +2,7 @@ package jobs.midproject.service.impl;
 
 import jakarta.persistence.EntityNotFoundException;
 import jobs.midproject.enums.Role;
+import jobs.midproject.enums.UserStatus;
 import jobs.midproject.repository.UserRepository;
 import jobs.midproject.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,13 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new EntityNotFoundException("User not found"));
 
         user.setRole(newRole);
+        userRepository.save(user);
+    }
+    public void updateUserStatus(String email, UserStatus userStatus) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
+
+        user.setStatus(userStatus);
         userRepository.save(user);
     }
     public User getUserByEmail(String email) {
