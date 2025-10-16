@@ -3,6 +3,7 @@ package jobs.midproject.model;
 
 import jakarta.persistence.*;
 import jobs.midproject.enums.Role;
+import jobs.midproject.enums.UserStatus;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -28,6 +29,9 @@ public class User implements UserDetails {
 
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    @Enumerated(EnumType.STRING)
+    private UserStatus status;
 
     public User(String email, String password, Role role) {
         this.email = email;

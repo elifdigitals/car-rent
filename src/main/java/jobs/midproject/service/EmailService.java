@@ -63,7 +63,7 @@ public class EmailService {
     }
 
     public void sendContactMessage(String fullName, String fromEmail, String messageContent) {
-        String to = "aziret5265@gmail.com"; // email, куда придёт сообщение
+        String to = "diyaz18.08@gmail.com"; // email, куда придёт сообщение
         String subject = "New Contact Message from " + fullName;
         String html = """
         <html>

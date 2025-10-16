@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import jobs.midproject.model.User;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -26,5 +28,9 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
         return user;
+    }
+    public List<User> getAllUsers(){
+        List<User> users = userRepository.findAll();
+        return users;
     }
 }

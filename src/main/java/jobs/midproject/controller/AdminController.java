@@ -13,6 +13,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
@@ -52,5 +54,11 @@ public class AdminController {
     public ResponseEntity<String> checkUserRole( @PathVariable @Parameter(description = "Email пользователя") String email) {
         User user = userServiceImpl.getUserByEmail(email);
         return ResponseEntity.ok("Current roles: " + user.getRole());
+    }
+    @GetMapping("/getAllUsers")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> getAll() {
+        List<User> users = userServiceImpl.getAllUsers();
+        return ResponseEntity.ok("Current users: " + users);
     }
 }
